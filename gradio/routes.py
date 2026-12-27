@@ -2980,17 +2980,10 @@ def mount_gradio_app(
     blocks.ssr_mode = blocks._resolve_ssr_mode(ssr_mode)
 
     if blocks.ssr_mode:
-        blocks.node_path = os.environ.get("GRADIO_NODE_PATH", get_node_path())
-
-        blocks.node_server_name = node_server_name
-        blocks.node_port = node_port
-        blocks.node_server_name, blocks.node_process, blocks.node_port = (
-            start_node_server(
-                server_name=blocks.node_server_name,
-                server_port=blocks.node_port,
-                node_path=blocks.node_path,
-            )
+        warnings.warn(
+            "ssr_mode=True is not supported when mounting a Gradio app with mount_gradio_app(); falling back to client-side rendering (ssr_mode=False)."
         )
+        blocks.ssr_mode = False
     blocks.theme = utils.get_theme(theme)
     blocks.css = css or ""
     blocks.js = js or ""
